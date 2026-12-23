@@ -1127,3 +1127,32 @@ stratagem.e-at-12-anti-tank-emplacement,E/AT-12 反坦克炮台,E/AT-12 Anti-Tan
 反重（玩家反馈）：玩家反馈固定阵地可远程替队伍处理大目标，依赖架设和射界。
 需准备（玩家反馈）：固定阵地需架设、操作人员与合适射界，移动作战不能直接照搬。
 玩家实战补充：玩家反馈在固定阵地远程处理重目标方便；需先架设、有人操作并具有合适射界，不适合把效果泛化到移动作战。",
+primary.ar-23l-liberator-legacy,AR-23L “解放者”传承,AR-23L Liberator Legacy,主武器,突击步枪,动能投射；轻甲穿透（资料）,,,,否,否,已核实,https://blog.playstation.com/2026/10/26/celebrate-helldivers-2-liberty-day-2026-with-in-game-gifts-today/ | https://helldivers.wiki.gg/wiki/AR-23L_Liberator_Legacy,"2026 自由日发放的主武器。已有该武器的账号可以继续使用。
+动能投射（Wiki资料）：实弹步枪。
+轻甲穿透（资料）（Wiki资料）：轻甲穿透属性。",
+primary.las-22-shear,LAS-22 切变,LAS-22 Shear,主武器,能量武器,激光；热量管理,,,,否,否,已核实,https://blog.playstation.com/2026/12/01/helldivers-2-announces-new-essential-warbond-helldrivers-out-dec-8/ | https://helldivers.wiki.gg/zh/wiki/LAS-22_%E5%88%87%E5%8F%98,"绝地司机战债主武器，配件会改变热量表现。
+激光（Wiki资料）：发射持续激光束。
+热量管理（Wiki资料）：满热时触发一次爆发并更换散热器。",
+primary.ce-96-lasgun,CE-96 激光枪,CE-96 Lasgun,主武器,能量武器,激光；热量管理；重甲穿透（资料）,,,友伤风险,否,否,已核实,https://store.steampowered.com/news/app/553850/view/708916237065783406 | https://helldivers.wiki.gg/zh/wiki/CE-96_%E6%BF%80%E5%85%89%E6%9E%AA,"沙漠军团士兵战债主武器。
+激光（Wiki资料）：连续发射独立光束。
+热量管理（Wiki资料）：过热后进入冷却。
+重甲穿透（资料）（Wiki资料）：重甲穿透属性。
+友伤风险（Wiki资料）：命中友方护甲的个人护盾可触发爆炸。",
+secondary.cqc-63-crysknife,CQC-63 晶刃匕,CQC-63 Crysknife,副武器,近战武器,近战；单手使用,,,,否,否,已核实,https://store.steampowered.com/news/app/553850/view/708916237065783406 | https://helldivers.wiki.gg/zh/wiki/CQC-63_%E6%99%B6%E5%88%83%E5%8C%95,"沙漠军团士兵战债副武器。
+近战（Wiki资料）：近战副武器。
+单手使用（Wiki资料）：可与手持护盾搭配。",
+grenade.be-3-hive,BE-3 蜂巢,BE-3 Hive,投掷物,特殊投掷物,爆炸；制导,,,,否,否,已核实,https://blog.playstation.com/2026/12/01/helldivers-2-announces-new-essential-warbond-helldrivers-out-dec-8/ | https://helldivers.wiki.gg/zh/wiki/BE-3_%E8%9C%82%E5%B7%A2,"绝地司机战债投掷物。
+爆炸（Wiki资料）：微型导弹命中时爆炸。
+制导（Wiki资料）：抛出后释放自动寻标的微型导弹。",
+booster.frv-support-incinerator,快速侦察载具支援：炽灼型,FRV Support: Incinerator,强化资源,强化资源,对敌燃烧,,,,否,否,已核实,https://blog.playstation.com/2026/12/01/helldivers-2-announces-new-essential-warbond-helldrivers-out-dec-8/ | https://helldivers.wiki.gg/wiki/FRV_Support:_Incinerator,"强化资源为全队解锁炽灼型快速侦察载具的共享战略配备。
+对敌燃烧（Wiki资料）：解锁配有喷火装置的炽灼型载具。",
+booster.frv-support-gunner,快速侦察载具支援：炮手型,FRV Support: Gunner,强化资源,强化资源,,,,,否,否,已核实,https://blog.playstation.com/2026/12/01/helldivers-2-announces-new-essential-warbond-helldrivers-out-dec-8/ | https://helldivers.wiki.gg/wiki/FRV_Support:_Gunner,强化资源为全队解锁炮手型快速侦察载具的共享战略配备。,
+booster.frv-support-supply,快速侦察载具支援：补给型,FRV Support: Supply,强化资源,强化资源,,,,补给辅助,否,否,已核实,https://blog.playstation.com/2026/12/01/helldivers-2-announces-new-essential-warbond-helldrivers-out-dec-8/ | https://helldivers.wiki.gg/wiki/FRV_Support:_Supply,"强化资源为全队解锁补给型快速侦察载具的共享战略配备。
+补给辅助（Wiki资料）：解锁随车携带补给的车型。",
+stratagem.di-2-shield-piercer,DI-2 破盾器,DI-2 Shield Piercer,战略配备,支援武器,制导；爆炸；反坦克特征（资料）,,,,是,否,已核实,https://store.steampowered.com/news/app/553850/view/708916237065783406 | https://helldivers.wiki.gg/wiki/DI-2_Shield_Piercer,"占用支援武器槽。发射器本体装弹，无需配套背包。
+制导（Wiki资料）：支持切换制导与非制导模式。
+爆炸（Wiki资料）：发射带爆炸效果的弹药。
+反坦克特征（资料）（Wiki资料）：目录标有反坦克属性。",
+stratagem.bom-30-stone-burner,BOM-30 石焚器,BOM-30 Stone Burner,战略配备,部署设施,爆炸；喷射舱相关,,,,否,否,已核实,https://store.steampowered.com/news/app/553850/view/708916237065783406 | https://helldivers.wiki.gg/wiki/BOM-30_Stone_Burner,"需双手搬运的可部署装置。引爆器使用战斗腰带的实用道具位置，支援武器槽和背包槽均可另配。
+爆炸（Wiki资料）：部署后可远程引爆。
+喷射舱相关（Wiki资料）：由绝地喷射舱送达。",

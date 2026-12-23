@@ -30,7 +30,11 @@ def test_every_catalog_item_is_in_the_editable_table():
     knowledge = load_knowledge()
     catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
     assert set(knowledge.items) == {item["id"] for item in catalog["items"]}
-    assert len(knowledge.items) == 221
+    assert len(knowledge.items) == 231
+    shield_piercer = knowledge.items["stratagem.di-2-shield-piercer"]
+    stone_burner = knowledge.items["stratagem.bom-30-stone-burner"]
+    assert shield_piercer.support_weapon is True and shield_piercer.backpack is False
+    assert stone_burner.support_weapon is False and stone_burner.backpack is False
 
 
 def test_schema_uses_the_fixed_atomic_player_vocabulary():

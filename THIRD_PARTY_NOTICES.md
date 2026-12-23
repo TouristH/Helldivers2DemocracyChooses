@@ -14,10 +14,10 @@ Its project and AI-assisted contributions remain acknowledged in
 `CONTRIBUTORS.md`.
 
 Helldivers2DemocracyChooses starts its own version sequence at `0.1.0` and does not
-carry over old announcement data. The equipment catalog and embedded icon
-bundle are retained unchanged from the source project, with a catalog check
-date of 2026-10-21 and 221 items. The `0.2.0` and `0.2.2` versions mentioned
-below refer only to that source-project history, not Helldivers2DemocracyChooses releases.
+carry over old announcement data. The initial equipment and artwork bundle
+retained the 221-item catalog checked on 2026-10-21. The `0.2.0` and `0.2.2`
+versions below refer to the source project. Helldivers2DemocracyChooses v0.4.3
+adds ten items to that baseline.
 
 ## Helldivers 2 Random Loadout Generator CN
 
@@ -98,7 +98,7 @@ The two Chinese pages are available under the
 For `loadout_data.json`, this project extracted and combined the Chinese and
 English catalogs, normalized model prefixes and names, assigned plugin slots,
 and converted the result to JSON. The final display language is Chinese. The
-current catalog contains 221 items, including five Scope of Authority additions.
+2026-10-21 catalog contained 221 items, including five Scope of Authority additions.
 Names formerly marked as community translations were updated where current
 Chinese Wiki titles were available, including P-34 爆破者, G-8 焚身,
 G-60 反坦克追踪者, LAS-12 钗, TD-110 风暴漩涡, and A/GM-17 瓦斯迫击哨戒炮.
@@ -168,13 +168,35 @@ maintainer refresh tool still accesses the sources above; removing the old
 runtime queries does not remove the attribution or license obligations for
 the bundled Wiki-derived catalog and game artwork.
 
+## Catalog additions in v0.4.3
+
+The 2026-12-23 catalog includes ten additions from the
+[Helldrivers Essential Warbond](https://helldivers.wiki.gg/wiki/Helldrivers_Essential_Warbond),
+[Desert Legionnaires Legendary Warbond](https://helldivers.wiki.gg/wiki/Desert_Legionnaires_Legendary_Warbond)
+and the [2026 Liberty Day gift](https://blog.playstation.com/2026/10/26/celebrate-helldivers-2-liberty-day-2026-with-in-game-gifts-today/).
+Chinese names are credited to the Chinese Wiki equipment pages and
+[Helldrivers warbond table](https://helldivers.wiki.gg/zh/wiki/Helldrivers_Essential_Warbond)
+under CC BY-SA 4.0. English Wiki catalog material is credited under CC BY-NC-SA
+4.0. [Arrowhead's Helldrivers announcement](https://blog.playstation.com/2026/12/01/helldivers-2-announces-new-essential-warbond-helldrivers-out-dec-8/)
+and [Wings of Annihilation announcement](https://store.steampowered.com/news/app/553850/view/708916237065783406)
+were used to verify the new unlocks.
+
+The seven weapon and stratagem entries use 224-pixel PNG thumbnails of game
+equipment images uploaded by **Undeadender / Helldivers Wiki.gg**. The three
+FRV Support boosters share the official
+[Helldrivers vehicle image](https://helldivers.wiki.gg/wiki/File:Helldrivers_Essential_Warbond_Marketing.png?oldid=143188),
+uploaded by **PLord / Helldivers Wiki.gg**. The PNG source URLs, file-page
+revisions and embedded checksums appear in `loadout_icons.json`. Game imagery
+remains subject to the rights and terms described under HELLDIVERS 2 material.
+
 ## Equipment knowledge annotations
 
 `loadout_tags.xlsx` is the primary editable runtime workbook in the `0.4.0`
 release. `loadout_tags.csv` is its textual export and fallback.
 `loadout_knowledge.json` preserves its initial research, project-authored tag
 definitions, per-claim source references, and access limitations. The research
-date is 2026-11-09; its equipment coverage remains the 2026-10-21 catalog.
+baseline date is 2026-11-09. The v0.4.3 update adds sourced classification and
+mechanics records for the ten new items to both editable tables and the evidence file.
 
 The source registry credits Helldivers Wiki contributors, Arrowhead Game Studios
 through the official PlayStation Blog, and the authors and commenters of the

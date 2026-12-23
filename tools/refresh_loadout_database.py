@@ -2,8 +2,8 @@
 """Rebuild the random-loadout catalog and embedded icon bundle.
 
 The Chinese Helldivers Wiki is authoritative for display names and is also the
-only endpoint used to resolve/download image files.  English list pages are
-used solely to discover items that have not reached the Chinese catalog yet.
+endpoint used to resolve image files. English list pages provide current
+item identities and discover items that have not reached the Chinese catalog yet.
 
 This is a maintainer tool, not a runtime dependency of the MaiBot plugin.
 Install ``beautifulsoup4`` from ``requirements-dev.txt`` before running it.
@@ -49,18 +49,36 @@ USER_AGENT = (
 )
 SLOTS = ("primary", "secondary", "grenade", "booster", "stratagem")
 EXPECTED_COUNTS = {
-    "primary": 56,
-    "secondary": 26,
-    "grenade": 24,
-    "booster": 20,
-    "stratagem": 95,
+    "primary": 59,
+    "secondary": 27,
+    "grenade": 25,
+    "booster": 23,
+    "stratagem": 97,
 }
+TEMPORARY_STRATAGEMS = {
+    "Eagle Fly By",
+    "Orbital Confetti",
+    "Buzzard Mini-Nuke Strike",
+    "Buzzard Napalm Barrage",
+}
+ZH_PAGE_OVERRIDES = {"BE-3 Hive": "BE-3 蜂巢"}
+FRV_WARBOND_ZH = "绝地司机基础战争债券"
+FRV_BOOSTERS_ZH = {
+    "FRV Support: Incinerator": "快速侦察载具支援：炽灼型",
+    "FRV Support: Gunner": "快速侦察载具支援：炮手型",
+    "FRV Support: Supply": "快速侦察载具支援：补给型",
+}
+FRV_BOOSTER_ART = "Helldrivers Essential Warbond Marketing.png"
 
 # Use developer artwork instead of traced SVGs with separate reuse restrictions.
 ICON_FILE_OVERRIDES = {
     "AMW-20 Apex": "AMW-20 Apex Weapon and Backpack Support Render.png",
     "LAS-44 Nova": "LAS-44 Nova Support Render.png",
     "Surplus EAT Allocation": "Surplus EAT Allocation Booster Icon.png",
+    "DI-2 Shield Piercer": "DI-2 Shield Piercer Support Render.png",
+    "BOM-30 Stone Burner": "BOM-30 Stone Burner Support Render.png",
+    # Use the official image of the three vehicles for these related boosters.
+    **dict.fromkeys(FRV_BOOSTERS_ZH, FRV_BOOSTER_ART),
 }
 
 # The Chinese booster catalog remains mostly untranslated. These established
@@ -267,7 +285,7 @@ def weapon_slot(icon_file: str) -> str | None:
         return "primary"
     if " Secondary Render." in icon_file:
         return "secondary"
-    if " Throwable Render." in icon_file:
+    if " Throwable Render." in icon_file or " Throwable Icon." in icon_file:
         return "grenade"
     return None
 
@@ -318,7 +336,8 @@ def table_rows(
 
 
 def fetch_zh_pages(titles: Iterable[str]) -> dict[str, ZhPage]:
-    requested = list(dict.fromkeys(title for title in titles if title))
+    page_titles = {title: ZH_PAGE_OVERRIDES.get(title, title) for title in titles if title}
+    requested = list(dict.fromkeys(page_titles.values()))
     output: dict[str, ZhPage] = {}
     for offset in range(0, len(requested), 40):
         batch = requested[offset : offset + 40]
@@ -348,14 +367,19 @@ def fetch_zh_pages(titles: Iterable[str]) -> dict[str, ZhPage]:
             target = redirects.get(original, original)
             if target in pages:
                 output[original] = pages[target]
-    return output
+    return {title: output[resolved] for title, resolved in page_titles.items() if resolved in output}
 
 
 def infobox_title(page: ZhPage | None) -> str:
     if page is None:
         return ""
-    match = re.search(r"(?im)^\|\s*title\s*=\s*(.*?)\s*$", page.wikitext)
-    return clean_wikitext_value(match.group(1)) if match else ""
+    infobox = re.search(r"(?im)^\{\{Infobox[ _]", page.wikitext)
+    wikitext = page.wikitext[infobox.start():] if infobox else page.wikitext
+    match = re.search(r"(?im)^\|\s*title\s*=\s*(.*?)\s*$", wikitext)
+    if not match:
+        return ""
+    title = clean_wikitext_value(match.group(1))
+    return page.title if title == "{{PAGENAME}}" else title
 
 
 def slug(value: str) -> str:
@@ -483,6 +507,12 @@ def build_items(
             raise RuntimeError(f"缺少武器中文名：{listed.name_en}")
 
     for listed in booster_rows:
+        if listed.name_en in FRV_BOOSTERS_ZH:
+            append(
+                listed, FRV_BOOSTERS_ZH[listed.name_en], "zh_wiki_warbond",
+                zh_pages.get(FRV_WARBOND_ZH), FRV_WARBOND_ZH,
+            )
+            continue
         try:
             name_zh = BOOSTER_ZH[listed.name_en]
         except KeyError as exc:
@@ -492,6 +522,8 @@ def build_items(
 
     zh_stratagem_by_icon = {row.icon_file: row for row in zh_stratagem_rows}
     for listed in stratagem_rows:
+        if listed.name_en in TEMPORARY_STRATAGEMS:
+            continue
         page = zh_pages.get(listed.page_en)
         title = infobox_title(page)
         table_row = zh_stratagem_by_icon.get(listed.icon_file)
@@ -519,7 +551,10 @@ def validate_items(items: list[dict[str, Any]]) -> None:
         raise RuntimeError(f"目录数量发生变化，请人工复核：{counts} != {EXPECTED_COUNTS}")
     names = [item["name"] for item in items]
     ids = [item["id"] for item in items]
-    files = [item["icon_file"] for item in items]
+    files = [
+        item["icon_file"] for item in items
+        if item["icon_file"] != FRV_BOOSTER_ART or item["name_en"] not in FRV_BOOSTERS_ZH
+    ]
     if len(names) != len(set(names)):
         raise RuntimeError("中文装备名不唯一")
     if len(ids) != len(set(ids)):
@@ -571,7 +606,7 @@ def main() -> int:
 
     print("[2/6] 读取中文条目页信息框……", flush=True)
     zh_pages = fetch_zh_pages(
-        [row.page_en for row in weapon_rows] + [row.page_en for row in stratagem_rows]
+        [row.page_en for row in weapon_rows + stratagem_rows] + [FRV_WARBOND_ZH]
     )
     items = build_items(
         weapon_rows,

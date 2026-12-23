@@ -37,6 +37,7 @@ from plugin import (
     LOADOUT_STRATAGEM_COUNT,
     PluginConfig,
     PluginSection,
+    PREVIOUS_CATALOG_DIGESTS,
     RENDER_RPC_TIMEOUT_MS,
     SINGLE_CHAR_SHORTCUTS,
     format_loadout,
@@ -222,11 +223,11 @@ def test_loadout_pool_reads_every_slot() -> None:
     pool = load_loadout_pool()
     assert set(pool) == {"primary", "secondary", "grenade", "booster", "stratagem"}
     assert {slot: len(names) for slot, names in pool.items()} == {
-        "primary": 56,
-        "secondary": 26,
-        "grenade": 24,
-        "booster": 20,
-        "stratagem": 95,
+        "primary": 59,
+        "secondary": 27,
+        "grenade": 25,
+        "booster": 23,
+        "stratagem": 97,
     }
     all_names = [name for names in pool.values() for name in names]
     assert all(isinstance(name, str) and name.strip() for name in all_names)
@@ -324,7 +325,7 @@ def test_render_loadout_html_survives_an_item_missing_from_the_icon_file() -> No
     ) in page
 
 
-def test_loadout_pool_includes_both_recent_warbonds_in_the_correct_slots() -> None:
+def test_loadout_pool_includes_recent_equipment_in_the_correct_slots() -> None:
     data = json.loads((MANIFEST_PATH.parent / "loadout_data.json").read_text(encoding="utf-8"))
     by_name = {item["name_en"]: item for item in data["items"]}
     expected = {
@@ -340,7 +341,18 @@ def test_loadout_pool_includes_both_recent_warbonds_in_the_correct_slots() -> No
         "G-11 Caltrops": "grenade",
         "AMW-20 Apex": "stratagem",
         "LAS-44 Nova": "stratagem",
+        "AR-23L Liberator Legacy": "primary",
+        "LAS-22 Shear": "primary",
+        "CE-96 Lasgun": "primary",
+        "CQC-63 Crysknife": "secondary",
+        "BE-3 Hive": "grenade",
+        "FRV Support: Incinerator": "booster",
+        "FRV Support: Gunner": "booster",
+        "FRV Support: Supply": "booster",
+        "DI-2 Shield Piercer": "stratagem",
+        "BOM-30 Stone Burner": "stratagem",
     }
+    assert {"Buzzard Mini-Nuke Strike", "Buzzard Napalm Barrage", "Orbital Confetti", "Eagle Fly By"}.isdisjoint(by_name)
     pool = load_loadout_pool()
     icons = load_loadout_icons()
     for english, slot in expected.items():
@@ -380,8 +392,8 @@ def test_loadout_database_is_chinese_traceable_and_complete() -> None:
     root = Path(__file__).resolve().parent.parent
     data = json.loads((root / "loadout_data.json").read_text(encoding="utf-8"))
     assert data["schema_version"] == 2 and data["language"] == "zh-CN"
-    assert data["catalog_updated_at"] == "2026-10-21"
-    assert len(data["items"]) == 221
+    assert data["catalog_updated_at"] == "2026-12-23"
+    assert len(data["items"]) == 231
     assert data["translation_policy"]["community_translation_count"] == 2
     assert {source["revision"] for source in data["sources"]} >= {
         "14373",
@@ -389,6 +401,9 @@ def test_loadout_database_is_chinese_traceable_and_complete() -> None:
         "139355",
         "136929",
         "138203",
+        "20653",
+        "144311",
+        "145049",
     }
 
     ids = {item["id"] for item in data["items"]}
@@ -424,7 +439,7 @@ def test_loadout_icons_cover_every_item_and_match_recorded_digests() -> None:
     icons = load_loadout_icons()
     names = {name for names in pool.values() for name in names}
     assert icon_payload["schema_version"] == 2
-    assert len(names) == len(icons) == len(icon_payload["files"]) == 221
+    assert len(names) == len(icons) == len(icon_payload["files"]) == 231
     assert icon_payload["catalog_updated_at"] == data["catalog_updated_at"]
     assert set(icons) == set(icon_payload["files"]) == names
     assert {item["name"] for item in data["items"]} == names
@@ -1551,6 +1566,41 @@ def test_equipment_data_is_seeded_into_the_instance_data_directory(tmp_path: Pat
         # 真正被读取的是副本，所以改副本立即生效。
         seeded.write_text('{"items": [{"slot": "primary", "name": "测试步枪"}]}', encoding="utf-8")
         assert load_loadout_pool(plugin._data_file("loadout_data.json"))["primary"] == ["测试步枪"]
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("edited", [False, True])
+def test_upgrading_instance_refreshes_only_the_default_catalog(tmp_path: Path, monkeypatch, edited: bool) -> None:
+    previous = {}
+    for name in PREVIOUS_CATALOG_DIGESTS:
+        if name == "loadout_tags.csv":
+            continue
+        payload = f"old {name}".encode()
+        previous[name] = payload
+        monkeypatch.setitem(PREVIOUS_CATALOG_DIGESTS, name, hashlib.sha256(payload).hexdigest())
+        (tmp_path / name).write_bytes(payload)
+    if edited:
+        previous["loadout_tags.xlsx"] = b"custom tags"
+        (tmp_path / "loadout_tags.xlsx").write_bytes(previous["loadout_tags.xlsx"])
+
+    async def scenario() -> None:
+        replies: list[str] = []
+        plugin = command_plugin(replies)
+
+        class Ctx:
+            class paths:
+                data_dir = tmp_path
+
+        attach_ctx(plugin, Ctx())
+        ok, _, _ = await plugin.handle_command(text="/hd status", stream_id="s", user_id="u1", group_id="100")
+        assert ok
+        if edited:
+            assert all((tmp_path / name).read_bytes() == payload for name, payload in previous.items())
+        else:
+            assert "配装数据：231 件，图标 231 个" in replies[-1]
+            assert "配装标签：231 件" in replies[-1]
+            assert all((tmp_path / name).read_bytes() == (BUNDLE_DIR / name).read_bytes() for name in previous)
 
     asyncio.run(scenario())
 

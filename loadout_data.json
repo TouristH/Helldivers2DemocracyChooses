@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "catalog_updated_at": "2026-10-21",
+  "catalog_updated_at": "2026-12-23",
   "language": "zh-CN",
   "source": "https://helldivers.wiki.gg/zh/wiki/%E6%AD%A6%E5%99%A8",
   "source_revision": "14373",
@@ -123,6 +123,80 @@
       "scope": [
         "developer PNG original; uploader Tech Support Squid; exact source digest recorded per item"
       ]
+    },
+    {
+      "url": "https://helldivers.wiki.gg/zh/wiki/%E7%BB%9D%E5%9C%B0%E5%8F%B8%E6%9C%BA%E5%9F%BA%E7%A1%80%E6%88%98%E4%BA%89%E5%80%BA%E5%88%B8",
+      "revision": "20653",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans",
+      "scope": [
+        "Chinese FRV booster names"
+      ],
+      "accessed_at": "2026-12-23"
+    },
+    {
+      "url": "https://helldivers.wiki.gg/wiki/Desert_Legionnaires_Legendary_Warbond",
+      "revision": "145049",
+      "license": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "scope": [
+        "Desert Legionnaires equipment slots"
+      ],
+      "accessed_at": "2026-12-23"
+    },
+    {
+      "url": "https://helldivers.wiki.gg/wiki/Helldrivers_Essential_Warbond",
+      "revision": "144311",
+      "license": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "scope": [
+        "Helldrivers equipment slots"
+      ],
+      "accessed_at": "2026-12-23"
+    },
+    {
+      "url": "https://helldivers.wiki.gg/wiki/Weapons",
+      "revision": "144872",
+      "license": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "scope": [
+        "New item discovery and English weapon names"
+      ],
+      "accessed_at": "2026-12-23"
+    },
+    {
+      "url": "https://helldivers.wiki.gg/wiki/Stratagems",
+      "revision": "145306",
+      "license": "CC BY-NC-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "scope": [
+        "New stratagem discovery and temporary permit cross-check"
+      ],
+      "accessed_at": "2026-12-23"
+    },
+    {
+      "url": "https://blog.playstation.com/2026/10/26/celebrate-helldivers-2-liberty-day-2026-with-in-game-gifts-today/",
+      "accessed_at": "2026-12-23",
+      "scope": [
+        "AR-23L 自由日发放"
+      ],
+      "revision": "2026-10-26"
+    },
+    {
+      "url": "https://blog.playstation.com/2026/12/01/helldivers-2-announces-new-essential-warbond-helldrivers-out-dec-8/",
+      "accessed_at": "2026-12-23",
+      "scope": [
+        "战债日期、装备及三项 FRV 强化资源"
+      ],
+      "revision": "2026-12-01"
+    },
+    {
+      "url": "https://store.steampowered.com/news/app/553850/view/708916237065783406",
+      "accessed_at": "2026-12-23",
+      "scope": [
+        "沙漠军团士兵战债日期及装备"
+      ],
+      "revision": "2026-12-08"
     }
   ],
   "translation_policy": {
@@ -138,7 +212,7 @@
       "集成灭火器"
     ]
   },
-  "notice": "221 项配装目录已核对民主铁壁与权威之镜债券；全部中文显示并内嵌图标。保留既有已核实记录，更新原社区译名与新增装备；两项强化资源仍明确使用社区译名。既有图标来自中文 Wiki API，新增五项为英文共享媒体库的开发者 PNG 原图。署名与权利边界见 THIRD_PARTY_NOTICES.md。",
+  "notice": "231 项可配装装备。保留 2026-10-21 目录，新增自由日、绝地司机和沙漠军团士兵的十项装备。不将活动临时下发的任务战略配备纳入随机池。各项名称、资料来源和图标校验信息可追溯。",
   "slots": [
     "primary",
     "secondary",
@@ -3240,6 +3314,146 @@
       "icon_file": "Anti-Tank Emplacement Stratagem Icon Background.svg",
       "icon_sha1": "d8adfcd23cbcb5d30a4f81d292d274f9d1ecec3a",
       "icon_source": "https://helldivers.wiki.gg/zh/wiki/File:Anti-Tank_Emplacement_Stratagem_Icon_Background.svg"
+    },
+    {
+      "id": "primary.ar-23l-liberator-legacy",
+      "slot": "primary",
+      "name": "AR-23L “解放者”传承",
+      "name_zh": "AR-23L “解放者”传承",
+      "name_en": "AR-23L Liberator Legacy",
+      "translation_source": "zh_wiki_page",
+      "wiki_zh_page": "https://helldivers.wiki.gg/zh/wiki/AR-23L_%E2%80%9C%E8%A7%A3%E6%94%BE%E8%80%85%E2%80%9D%E4%BC%A0%E6%89%BF",
+      "wiki_zh_revision": 15648,
+      "wiki_en_page": "https://helldivers.wiki.gg/wiki/AR-23L_Liberator_Legacy",
+      "icon_file": "AR-23L Liberator Primary Render.png",
+      "icon_sha1": "8bbe6ce467a62029e9a0149a2457004ec3070370",
+      "icon_source": "https://helldivers.wiki.gg/zh/wiki/File:AR-23L_Liberator_Primary_Render.png"
+    },
+    {
+      "id": "primary.las-22-shear",
+      "slot": "primary",
+      "name": "LAS-22 切变",
+      "name_zh": "LAS-22 切变",
+      "name_en": "LAS-22 Shear",
+      "translation_source": "zh_wiki_page",
+      "wiki_zh_page": "https://helldivers.wiki.gg/zh/wiki/LAS-22_%E5%88%87%E5%8F%98",
+      "wiki_zh_revision": 20947,
+      "wiki_en_page": "https://helldivers.wiki.gg/wiki/LAS-22_Shear",
+      "icon_file": "LAS-22 Shear Primary Render.png",
+      "icon_sha1": "09f16596cc1596285d8839475e1500e524bb6c9c",
+      "icon_source": "https://helldivers.wiki.gg/zh/wiki/File:LAS-22_Shear_Primary_Render.png"
+    },
+    {
+      "id": "primary.ce-96-lasgun",
+      "slot": "primary",
+      "name": "CE-96 激光枪",
+      "name_zh": "CE-96 激光枪",
+      "name_en": "CE-96 Lasgun",
+      "translation_source": "zh_wiki_page",
+      "wiki_zh_page": "https://helldivers.wiki.gg/zh/wiki/CE-96_%E6%BF%80%E5%85%89%E6%9E%AA",
+      "wiki_zh_revision": 20943,
+      "wiki_en_page": "https://helldivers.wiki.gg/wiki/CE-96_Lasgun",
+      "icon_file": "CE-96 Lasgun Primary Render.png",
+      "icon_sha1": "912243d7ba0dc3c792f704d7297ed2adea5c2482",
+      "icon_source": "https://helldivers.wiki.gg/zh/wiki/File:CE-96_Lasgun_Primary_Render.png"
+    },
+    {
+      "id": "secondary.cqc-63-crysknife",
+      "slot": "secondary",
+      "name": "CQC-63 晶刃匕",
+      "name_zh": "CQC-63 晶刃匕",
+      "name_en": "CQC-63 Crysknife",
+      "translation_source": "zh_wiki_page",
+      "wiki_zh_page": "https://helldivers.wiki.gg/zh/wiki/CQC-63_%E6%99%B6%E5%88%83%E5%8C%95",
+      "wiki_zh_revision": 20945,
+      "wiki_en_page": "https://helldivers.wiki.gg/wiki/CQC-63_Crysknife",
+      "icon_file": "CQC-63 Crysknife Secondary Render.png",
+      "icon_sha1": "1f918bac6f41b9f677f68128aec51e2c37ba2da7",
+      "icon_source": "https://helldivers.wiki.gg/zh/wiki/File:CQC-63_Crysknife_Secondary_Render.png"
+    },
+    {
+      "id": "grenade.be-3-hive",
+      "slot": "grenade",
+      "name": "BE-3 蜂巢",
+      "name_zh": "BE-3 蜂巢",
+      "name_en": "BE-3 Hive",
+      "translation_source": "zh_wiki_page",
+      "wiki_zh_page": "https://helldivers.wiki.gg/zh/wiki/BE-3_%E8%9C%82%E5%B7%A2",
+      "wiki_zh_revision": 21003,
+      "wiki_en_page": "https://helldivers.wiki.gg/wiki/BE-3_Hive",
+      "icon_file": "BE-3 Hive Throwable Icon.png",
+      "icon_sha1": "78e4d90aa2d86488e7de6e08705591a4a2ab53ba",
+      "icon_source": "https://helldivers.wiki.gg/zh/wiki/File:BE-3_Hive_Throwable_Icon.png"
+    },
+    {
+      "id": "booster.frv-support-incinerator",
+      "slot": "booster",
+      "name": "快速侦察载具支援：炽灼型",
+      "name_zh": "快速侦察载具支援：炽灼型",
+      "name_en": "FRV Support: Incinerator",
+      "translation_source": "zh_wiki_warbond",
+      "wiki_zh_page": "https://helldivers.wiki.gg/zh/wiki/%E7%BB%9D%E5%9C%B0%E5%8F%B8%E6%9C%BA%E5%9F%BA%E7%A1%80%E6%88%98%E4%BA%89%E5%80%BA%E5%88%B8",
+      "wiki_zh_revision": 20653,
+      "wiki_en_page": "https://helldivers.wiki.gg/wiki/FRV_Support:_Incinerator",
+      "icon_file": "Helldrivers Essential Warbond Marketing.png",
+      "icon_sha1": "35fcb818cfe4fd7f3ce30f090dddbbd5f4696955",
+      "icon_source": "https://helldivers.wiki.gg/zh/wiki/File:Helldrivers_Essential_Warbond_Marketing.png"
+    },
+    {
+      "id": "booster.frv-support-gunner",
+      "slot": "booster",
+      "name": "快速侦察载具支援：炮手型",
+      "name_zh": "快速侦察载具支援：炮手型",
+      "name_en": "FRV Support: Gunner",
+      "translation_source": "zh_wiki_warbond",
+      "wiki_zh_page": "https://helldivers.wiki.gg/zh/wiki/%E7%BB%9D%E5%9C%B0%E5%8F%B8%E6%9C%BA%E5%9F%BA%E7%A1%80%E6%88%98%E4%BA%89%E5%80%BA%E5%88%B8",
+      "wiki_zh_revision": 20653,
+      "wiki_en_page": "https://helldivers.wiki.gg/wiki/FRV_Support:_Gunner",
+      "icon_file": "Helldrivers Essential Warbond Marketing.png",
+      "icon_sha1": "35fcb818cfe4fd7f3ce30f090dddbbd5f4696955",
+      "icon_source": "https://helldivers.wiki.gg/zh/wiki/File:Helldrivers_Essential_Warbond_Marketing.png"
+    },
+    {
+      "id": "booster.frv-support-supply",
+      "slot": "booster",
+      "name": "快速侦察载具支援：补给型",
+      "name_zh": "快速侦察载具支援：补给型",
+      "name_en": "FRV Support: Supply",
+      "translation_source": "zh_wiki_warbond",
+      "wiki_zh_page": "https://helldivers.wiki.gg/zh/wiki/%E7%BB%9D%E5%9C%B0%E5%8F%B8%E6%9C%BA%E5%9F%BA%E7%A1%80%E6%88%98%E4%BA%89%E5%80%BA%E5%88%B8",
+      "wiki_zh_revision": 20653,
+      "wiki_en_page": "https://helldivers.wiki.gg/wiki/FRV_Support:_Supply",
+      "icon_file": "Helldrivers Essential Warbond Marketing.png",
+      "icon_sha1": "35fcb818cfe4fd7f3ce30f090dddbbd5f4696955",
+      "icon_source": "https://helldivers.wiki.gg/zh/wiki/File:Helldrivers_Essential_Warbond_Marketing.png"
+    },
+    {
+      "id": "stratagem.di-2-shield-piercer",
+      "slot": "stratagem",
+      "name": "DI-2 破盾器",
+      "name_zh": "DI-2 破盾器",
+      "name_en": "DI-2 Shield Piercer",
+      "translation_source": "zh_wiki_page",
+      "wiki_zh_page": "https://helldivers.wiki.gg/zh/wiki/DI-2_%E7%A0%B4%E7%9B%BE%E5%99%A8",
+      "wiki_zh_revision": 20895,
+      "wiki_en_page": "https://helldivers.wiki.gg/wiki/DI-2_Shield_Piercer",
+      "icon_file": "DI-2 Shield Piercer Support Render.png",
+      "icon_sha1": "43003d83c628c2e4cc7c331cd44755ff9c020c23",
+      "icon_source": "https://helldivers.wiki.gg/zh/wiki/File:DI-2_Shield_Piercer_Support_Render.png"
+    },
+    {
+      "id": "stratagem.bom-30-stone-burner",
+      "slot": "stratagem",
+      "name": "BOM-30 石焚器",
+      "name_zh": "BOM-30 石焚器",
+      "name_en": "BOM-30 Stone Burner",
+      "translation_source": "zh_wiki_page",
+      "wiki_zh_page": "https://helldivers.wiki.gg/zh/wiki/BOM-30_%E7%9F%B3%E7%84%9A%E5%99%A8",
+      "wiki_zh_revision": 20944,
+      "wiki_en_page": "https://helldivers.wiki.gg/wiki/BOM-30_Stone_Burner",
+      "icon_file": "BOM-30 Stone Burner Support Render.png",
+      "icon_sha1": "2d92cec976bacfc2546dcf10b175cff4eb5c1f90",
+      "icon_source": "https://helldivers.wiki.gg/zh/wiki/File:BOM-30_Stone_Burner_Support_Render.png"
     }
   ]
 }

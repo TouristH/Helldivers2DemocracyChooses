@@ -1,12 +1,14 @@
 """Offline Helldivers 2 loadout generator for MaiBot."""
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import logging
 import random
 import re
 import shutil
+import tempfile
 import time
 import unicodedata
 from dataclasses import dataclass, replace
@@ -109,6 +111,14 @@ BUNDLE_DIR = Path(__file__).resolve().parent
 # already exists in the data directory.
 EDITABLE_DATA_FILES = frozenset({"loadout_data.json", "loadout_knowledge.json", "loadout_tags.xlsx"})
 KNOWLEDGE_TABLES = ("loadout_tags.xlsx", "loadout_tags.csv")
+# Stock files seeded by v0.3.3 through v0.4.2. Update the group together so the
+# catalog, evidence, and tag table never intentionally mix different item sets.
+PREVIOUS_CATALOG_DIGESTS = {
+    "loadout_knowledge.json": "dc0568608af1b8116b1f6ff18c5c456a790eadadbacbff3da3961c6f42b11039",
+    "loadout_tags.xlsx": "3bcc76c6dd210006b789cbcc039523d6815a312d61a097a415e43e2625112ac9",
+    "loadout_tags.csv": "3a4e5ba66911fc543683adeca78a0fd079cf4c74980b4ef03f035d4185f44108",
+    "loadout_data.json": "3fd3ccb2f3d21ce956659b4aca6224c9592d04ea52b7018e1254dc1f426fc188",
+}
 LOADOUT_SLOTS = ("primary", "secondary", "grenade", "booster")
 LOADOUT_SLOT_LABELS = {
     "primary": "主武器",
@@ -506,6 +516,7 @@ class DemocracyChoosesPlugin(MaiBotPlugin):
         # Resolved lazily: ``ctx.paths`` only exists inside a runner, and the
         # directory is per instance (MaiBot 1.4 multi-instance).
         self._data_dir_path: Path | None = None
+        self._catalog_dir_path: Path | None = None
 
     async def on_load(self) -> None:
         raw: Any = {}
@@ -552,9 +563,16 @@ class DemocracyChoosesPlugin(MaiBotPlugin):
             self._data_dir_path = resolve_data_dir(context)
         return self._data_dir_path
 
+    def _catalog_dir(self) -> Path:
+        if self._catalog_dir_path is None:
+            base = self._data_dir()
+            self._catalog_dir_path = upgrade_seeded_catalog(base)
+        return self._catalog_dir_path
+
     def _data_file(self, name: str) -> Path:
         """Active path of one data file; seeds the data directory on first use."""
-        return data_file(name, self._data_dir())
+        base = self._catalog_dir() if name in EDITABLE_DATA_FILES else self._data_dir()
+        return data_file(name, base)
 
     def _knowledge_table(self) -> Path:
         """Tag table of this instance: Excel first, then CSV, else the seeded copy.
@@ -562,7 +580,7 @@ class DemocracyChoosesPlugin(MaiBotPlugin):
         A maintainer who removed the workbook to work from CSV keeps that choice:
         resolving the table must not re-seed a file they deleted on purpose.
         """
-        base = self._data_dir()
+        base = self._catalog_dir()
         for name in KNOWLEDGE_TABLES:
             candidate = base / name
             if candidate.exists():
@@ -1157,6 +1175,40 @@ def resolve_data_dir(ctx: Any) -> Path:
         return Path(raw)
     except (TypeError, ValueError):
         return BUNDLE_DIR
+
+
+def upgrade_seeded_catalog(base: Path) -> Path:
+    """Advance an untouched catalog snapshot while honoring local data edits."""
+    if base == BUNDLE_DIR:
+        return base
+
+    pending: list[str] = []
+    try:
+        for name, previous_digest in PREVIOUS_CATALOG_DIGESTS.items():
+            target = base / name
+            if not target.exists():
+                continue
+            local = target.read_bytes()
+            if hashlib.sha256(local).hexdigest() == previous_digest:
+                pending.append(name)
+            elif local != (BUNDLE_DIR / name).read_bytes():
+                return base
+    except OSError:
+        return base
+    if not pending:
+        return base
+
+    try:
+        with tempfile.TemporaryDirectory(prefix=".loadout-upgrade-", dir=base) as staging:
+            for name in pending:
+                shutil.copyfile(BUNDLE_DIR / name, Path(staging) / name)
+            for name in pending:
+                (Path(staging) / name).replace(base / name)
+    except OSError:
+        # All existing files matched a shipped version. Use a consistent
+        # bundled snapshot if an instance directory cannot be updated.
+        return BUNDLE_DIR
+    return base
 
 
 def data_file(name: str, data_dir: Path | None = None) -> Path:

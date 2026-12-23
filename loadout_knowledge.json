@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "researched_at": "2026-11-09",
-  "catalog_updated_at": "2026-10-21",
+  "researched_at": "2026-12-23",
+  "catalog_updated_at": "2026-12-23",
   "policy": {
     "mechanics": "Independent factual descriptions; never converted directly into convenience ratings.",
     "uncertainty": "Search excerpts are partial verification; absence of a community rating means unknown.",
@@ -4342,6 +4342,136 @@
       "revision": null,
       "published_at": "",
       "scope": "小黑盒用户LycorZ，日期未标明发帖（检索词：生命强化）。实读列表摘要：LycorZ Lv.21 【致新鲜冻肉】关于强化的选择如果没有选择该强化，建议在空降落地后叫补给和队友一起补充，但后续复活初始装备依旧是数量减半2.生命强化主要作用：可以增强冻肉的承伤上限，让冻肉变得更耐造如果没有使用该强化，即使是重甲依旧也是脆皮，效果可能也就同等于中甲垫料甲吧。那么轻甲中甲就更不用说了，在10+张绝",
+      "access": "page"
+    },
+    {
+      "id": "liberty_2186",
+      "kind": "official",
+      "url": "https://blog.playstation.com/2026/10/26/celebrate-helldivers-2-liberty-day-2026-with-in-game-gifts-today/",
+      "title": "Arrowhead 自由日 2026 公告",
+      "accessed_at": "2026-12-23",
+      "revision": null,
+      "scope": "AR-23L 自由日发放",
+      "access": "page"
+    },
+    {
+      "id": "helldrivers",
+      "kind": "official",
+      "url": "https://blog.playstation.com/2026/12/01/helldivers-2-announces-new-essential-warbond-helldrivers-out-dec-8/",
+      "title": "Arrowhead 绝地司机战债公告",
+      "accessed_at": "2026-12-23",
+      "revision": null,
+      "scope": "战债日期、装备及三项 FRV 强化资源",
+      "access": "page"
+    },
+    {
+      "id": "desert_legionnaires",
+      "kind": "official",
+      "url": "https://store.steampowered.com/news/app/553850/view/708916237065783406",
+      "title": "Arrowhead 湮灭之翼更新公告",
+      "accessed_at": "2026-12-23",
+      "revision": null,
+      "scope": "沙漠军团士兵战债日期及装备",
+      "access": "page"
+    },
+    {
+      "id": "ar23l",
+      "kind": "wiki",
+      "url": "https://helldivers.wiki.gg/wiki/AR-23L_Liberator_Legacy",
+      "title": "AR-23L Liberator Legacy",
+      "accessed_at": "2026-12-23",
+      "revision": null,
+      "scope": "主武器类型、发放资格及轻甲穿透",
+      "access": "page"
+    },
+    {
+      "id": "shear",
+      "kind": "wiki",
+      "url": "https://helldivers.wiki.gg/zh/wiki/LAS-22_%E5%88%87%E5%8F%98",
+      "title": "LAS-22 切变",
+      "accessed_at": "2026-12-23",
+      "revision": "20947",
+      "scope": "主要武器形态、激光及热量",
+      "access": "page"
+    },
+    {
+      "id": "lasgun",
+      "kind": "wiki",
+      "url": "https://helldivers.wiki.gg/zh/wiki/CE-96_%E6%BF%80%E5%85%89%E6%9E%AA",
+      "title": "CE-96 激光枪",
+      "accessed_at": "2026-12-23",
+      "revision": "20943",
+      "scope": "主要武器形态、热量、穿甲及个人护盾交互",
+      "access": "page"
+    },
+    {
+      "id": "crysknife",
+      "kind": "wiki",
+      "url": "https://helldivers.wiki.gg/zh/wiki/CQC-63_%E6%99%B6%E5%88%83%E5%8C%95",
+      "title": "CQC-63 晶刃匕",
+      "accessed_at": "2026-12-23",
+      "revision": "20945",
+      "scope": "近战副武器及单手特征",
+      "access": "page"
+    },
+    {
+      "id": "hive",
+      "kind": "wiki",
+      "url": "https://helldivers.wiki.gg/zh/wiki/BE-3_%E8%9C%82%E5%B7%A2",
+      "title": "BE-3 蜂巢",
+      "accessed_at": "2026-12-23",
+      "revision": "21003",
+      "scope": "投掷物分类及制导特征",
+      "access": "page"
+    },
+    {
+      "id": "frv_incinerator",
+      "kind": "wiki",
+      "url": "https://helldivers.wiki.gg/wiki/FRV_Support:_Incinerator",
+      "title": "FRV Support: Incinerator",
+      "accessed_at": "2026-12-23",
+      "revision": "144391",
+      "scope": "强化资源槽及共享载具",
+      "access": "page"
+    },
+    {
+      "id": "frv_gunner",
+      "kind": "wiki",
+      "url": "https://helldivers.wiki.gg/wiki/FRV_Support:_Gunner",
+      "title": "FRV Support: Gunner",
+      "accessed_at": "2026-12-23",
+      "revision": "144392",
+      "scope": "强化资源槽及共享载具",
+      "access": "page"
+    },
+    {
+      "id": "frv_supply",
+      "kind": "wiki",
+      "url": "https://helldivers.wiki.gg/wiki/FRV_Support:_Supply",
+      "title": "FRV Support: Supply",
+      "accessed_at": "2026-12-23",
+      "revision": "144393",
+      "scope": "强化资源槽及共享载具",
+      "access": "page"
+    },
+    {
+      "id": "shield_piercer",
+      "kind": "wiki",
+      "url": "https://helldivers.wiki.gg/wiki/DI-2_Shield_Piercer",
+      "title": "DI-2 Shield Piercer",
+      "accessed_at": "2026-12-23",
+      "revision": "145157",
+      "scope": "支援武器分类、弹药与槽位",
+      "access": "page"
+    },
+    {
+      "id": "stone_burner",
+      "kind": "wiki",
+      "url": "https://helldivers.wiki.gg/wiki/BOM-30_Stone_Burner",
+      "title": "BOM-30 Stone Burner",
+      "accessed_at": "2026-12-23",
+      "revision": "145368",
+      "scope": "部署形态、战斗腰带及槽位",
       "access": "page"
     }
   ],
@@ -18108,6 +18238,387 @@
           "note": "玩家反馈在固定阵地远程处理重目标方便；需先架设、有人操作并具有合适射界，不适合把效果泛化到移动作战。"
         }
       ]
+    },
+    {
+      "id": "primary.ar-23l-liberator-legacy",
+      "slot": "primary",
+      "name_en": "AR-23L Liberator Legacy",
+      "category": "assault_rifle",
+      "category_source_ids": [
+        "liberty_2186",
+        "ar23l"
+      ],
+      "tags": [
+        {
+          "id": "mechanic.ballistic",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "ar23l"
+          ],
+          "note": "实弹步枪。"
+        },
+        {
+          "id": "mechanic.light_penetration_trait",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "ar23l"
+          ],
+          "note": "轻甲穿透属性。"
+        }
+      ],
+      "occupancy": {
+        "support_weapon": false,
+        "backpack": false,
+        "source_ids": [
+          "ar23l"
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "note": "2026 自由日发放的主武器。已有该武器的账号可以继续使用。"
+      }
+    },
+    {
+      "id": "primary.las-22-shear",
+      "slot": "primary",
+      "name_en": "LAS-22 Shear",
+      "category": "energy_weapon",
+      "category_source_ids": [
+        "helldrivers",
+        "shear"
+      ],
+      "tags": [
+        {
+          "id": "mechanic.laser",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "shear"
+          ],
+          "note": "发射持续激光束。"
+        },
+        {
+          "id": "mechanic.heat",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "shear"
+          ],
+          "note": "满热时触发一次爆发并更换散热器。"
+        }
+      ],
+      "occupancy": {
+        "support_weapon": false,
+        "backpack": false,
+        "source_ids": [
+          "shear"
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "note": "绝地司机战债主武器，配件会改变热量表现。"
+      }
+    },
+    {
+      "id": "primary.ce-96-lasgun",
+      "slot": "primary",
+      "name_en": "CE-96 Lasgun",
+      "category": "energy_weapon",
+      "category_source_ids": [
+        "desert_legionnaires",
+        "lasgun"
+      ],
+      "tags": [
+        {
+          "id": "mechanic.laser",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "lasgun"
+          ],
+          "note": "连续发射独立光束。"
+        },
+        {
+          "id": "mechanic.heat",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "lasgun"
+          ],
+          "note": "过热后进入冷却。"
+        },
+        {
+          "id": "mechanic.heavy_penetration_trait",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "lasgun"
+          ],
+          "note": "重甲穿透属性。"
+        },
+        {
+          "id": "risk.friendly_fire",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "lasgun"
+          ],
+          "note": "命中友方护甲的个人护盾可触发爆炸。"
+        }
+      ],
+      "occupancy": {
+        "support_weapon": false,
+        "backpack": false,
+        "source_ids": [
+          "lasgun"
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "note": "沙漠军团士兵战债主武器。"
+      }
+    },
+    {
+      "id": "secondary.cqc-63-crysknife",
+      "slot": "secondary",
+      "name_en": "CQC-63 Crysknife",
+      "category": "melee_weapon",
+      "category_source_ids": [
+        "desert_legionnaires",
+        "crysknife"
+      ],
+      "tags": [
+        {
+          "id": "mechanic.melee",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "crysknife"
+          ],
+          "note": "近战副武器。"
+        },
+        {
+          "id": "mechanic.one_handed",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "crysknife"
+          ],
+          "note": "可与手持护盾搭配。"
+        }
+      ],
+      "occupancy": {
+        "support_weapon": false,
+        "backpack": false,
+        "source_ids": [
+          "crysknife"
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "note": "沙漠军团士兵战债副武器。"
+      }
+    },
+    {
+      "id": "grenade.be-3-hive",
+      "slot": "grenade",
+      "name_en": "BE-3 Hive",
+      "category": "special_throwable",
+      "category_source_ids": [
+        "helldrivers",
+        "hive"
+      ],
+      "tags": [
+        {
+          "id": "mechanic.explosive",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "hive"
+          ],
+          "note": "微型导弹命中时爆炸。"
+        },
+        {
+          "id": "mechanic.guided",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "hive"
+          ],
+          "note": "抛出后释放自动寻标的微型导弹。"
+        }
+      ],
+      "occupancy": {
+        "support_weapon": false,
+        "backpack": false,
+        "source_ids": [
+          "hive"
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "note": "绝地司机战债投掷物。"
+      }
+    },
+    {
+      "id": "booster.frv-support-incinerator",
+      "slot": "booster",
+      "name_en": "FRV Support: Incinerator",
+      "category": "booster",
+      "category_source_ids": [
+        "helldrivers",
+        "frv_incinerator"
+      ],
+      "tags": [
+        {
+          "id": "mechanic.fire",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "frv_incinerator"
+          ],
+          "note": "解锁配有喷火装置的炽灼型载具。"
+        }
+      ],
+      "occupancy": {
+        "support_weapon": false,
+        "backpack": false,
+        "source_ids": [
+          "frv_incinerator"
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "note": "强化资源为全队解锁炽灼型快速侦察载具的共享战略配备。"
+      }
+    },
+    {
+      "id": "booster.frv-support-gunner",
+      "slot": "booster",
+      "name_en": "FRV Support: Gunner",
+      "category": "booster",
+      "category_source_ids": [
+        "helldrivers",
+        "frv_gunner"
+      ],
+      "tags": [],
+      "occupancy": {
+        "support_weapon": false,
+        "backpack": false,
+        "source_ids": [
+          "frv_gunner"
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "note": "强化资源为全队解锁炮手型快速侦察载具的共享战略配备。"
+      }
+    },
+    {
+      "id": "booster.frv-support-supply",
+      "slot": "booster",
+      "name_en": "FRV Support: Supply",
+      "category": "booster",
+      "category_source_ids": [
+        "helldrivers",
+        "frv_supply"
+      ],
+      "tags": [
+        {
+          "id": "utility.resupply",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "frv_supply"
+          ],
+          "note": "解锁随车携带补给的车型。"
+        }
+      ],
+      "occupancy": {
+        "support_weapon": false,
+        "backpack": false,
+        "source_ids": [
+          "frv_supply"
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "note": "强化资源为全队解锁补给型快速侦察载具的共享战略配备。"
+      }
+    },
+    {
+      "id": "stratagem.di-2-shield-piercer",
+      "slot": "stratagem",
+      "name_en": "DI-2 Shield Piercer",
+      "category": "support_weapon",
+      "category_source_ids": [
+        "desert_legionnaires",
+        "shield_piercer"
+      ],
+      "tags": [
+        {
+          "id": "mechanic.guided",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "shield_piercer"
+          ],
+          "note": "支持切换制导与非制导模式。"
+        },
+        {
+          "id": "mechanic.explosive",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "shield_piercer"
+          ],
+          "note": "发射带爆炸效果的弹药。"
+        },
+        {
+          "id": "mechanic.anti_tank_trait",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "shield_piercer"
+          ],
+          "note": "目录标有反坦克属性。"
+        }
+      ],
+      "occupancy": {
+        "support_weapon": true,
+        "backpack": false,
+        "source_ids": [
+          "shield_piercer"
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "note": "占用支援武器槽。发射器本体装弹，无需配套背包。"
+      }
+    },
+    {
+      "id": "stratagem.bom-30-stone-burner",
+      "slot": "stratagem",
+      "name_en": "BOM-30 Stone Burner",
+      "category": "emplacement",
+      "category_source_ids": [
+        "desert_legionnaires",
+        "stone_burner"
+      ],
+      "tags": [
+        {
+          "id": "mechanic.explosive",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "stone_burner"
+          ],
+          "note": "部署后可远程引爆。"
+        },
+        {
+          "id": "mechanic.hellpod",
+          "basis": "wiki_fact",
+          "source_ids": [
+            "stone_burner"
+          ],
+          "note": "由绝地喷射舱送达。"
+        }
+      ],
+      "occupancy": {
+        "support_weapon": false,
+        "backpack": false,
+        "source_ids": [
+          "stone_burner"
+        ]
+      },
+      "review": {
+        "status": "verified",
+        "note": "需双手搬运的可部署装置。引爆器使用战斗腰带的实用道具位置，支援武器槽和背包槽均可另配。"
+      }
     }
   ]
 }
